@@ -4,62 +4,42 @@ type Entry = {
   company: string;
   role: string;
   period: string;
-  slug?: string;
-  brand?: string;
+  logo?: string;
+  compact?: boolean;
 };
 
-const ENTRIES: Entry[] = [
+const EXPERIENCE: Entry[] = [
   {
-    company: "Linear",
-    role: "Senior Design Engineer",
-    period: "Mar 2024 – Present",
-    slug: "linear",
-    brand: "#5E6AD2",
+    company: "Huizhou City Vocational College",
+    role: "AI Programme Lead & Lecturer",
+    period: "Sep 2025 – Present",
   },
   {
-    company: "Vercel",
-    role: "Product Designer",
-    period: "Aug 2022 – Feb 2024",
-    slug: "vercel",
-    brand: "#0a0a0a",
+    company: "Shanghai Angtuofei Education Technology",
+    role: "Education Consultant",
+    period: "Sep 2022 – Present",
   },
   {
-    company: "Stripe",
-    role: "Design Engineer",
-    period: "Jun 2021 – Jul 2022",
-    slug: "stripe",
-    brand: "#635BFF",
+    company: "China Mobile IoT",
+    role: "Senior Data Analyst",
+    period: "Jul 2018 – Jun 2019",
+    logo: "/logos/china-mobile.png",
+    compact: true,
   },
   {
-    company: "Figma",
-    role: "UI Engineer",
-    period: "Sep 2019 – May 2021",
-    slug: "figma",
-    brand: "#A259FF",
+    company: "Ping An Property & Casualty",
+    role: "Data Analyst / UX Researcher",
+    period: "Nov 2015 – Jun 2018",
+    logo: "/logos/pingan.png",
   },
   {
-    company: "Notion",
-    role: "Product Designer",
-    period: "Jan 2018 – Aug 2019",
-    slug: "notion",
-    brand: "#111111",
-  },
-  {
-    company: "Airbnb",
-    role: "Design Intern",
-    period: "May 2017 – Dec 2017",
-    slug: "airbnb",
-    brand: "#FF5A5F",
-  },
-  {
-    company: "Freelance",
-    role: "Designer & Developer",
-    period: "2015 – 2017",
-    brand: "#0AE448",
+    company: "Coolpad",
+    role: "UX Researcher",
+    period: "Jul 2013 – Aug 2014",
+    logo: "/logos/coolpad.png",
+    compact: true,
   },
 ];
-
-const ROW_HEIGHT = 64;
 
 export function Experience(): ReactNode {
   return (
@@ -69,14 +49,13 @@ export function Experience(): ReactNode {
       </h3>
       <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative rounded-4xl border px-2 py-2 sm:px-4 sm:py-4">
         <ul className="flex flex-col gap-2">
-          {ENTRIES.map((entry) => (
+          {EXPERIENCE.map((entry) => (
             <li
               key={`${entry.company}-${entry.period}`}
               className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2"
-              style={{ minHeight: ROW_HEIGHT }}
             >
-              <CompanyLogo entry={entry} />
-              <div className="flex min-w-0 flex-col">
+              <OrgMark entry={entry} />
+              <div className="flex min-w-0 flex-col py-1">
                 <span className="text-foreground text-[17px] font-semibold tracking-tight sm:text-[18px]">
                   {entry.company}
                 </span>
@@ -94,31 +73,37 @@ export function Experience(): ReactNode {
   );
 }
 
-function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
-  const initials = entry.company.charAt(0);
+function OrgMark({ entry }: { entry: Entry }): ReactNode {
+  if (!entry.logo) {
+    return (
+      <span
+        className="border-foreground/15 text-foreground/60 inline-flex h-12 w-12 shrink-0 items-center justify-center border text-[18px] font-semibold tracking-tight"
+        aria-hidden="true"
+        style={{ borderRadius: 14 }}
+      >
+        {entry.company.charAt(0)}
+      </span>
+    );
+  }
+
   return (
     <span
-      className="ring-foreground/8 inline-flex h-12 w-12 shrink-0 items-center justify-center bg-white ring-1 dark:ring-white/10"
+      className="ring-foreground/10 inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-white ring-1"
       aria-hidden="true"
-      style={{
-        borderRadius: 14,
-        ...(entry.slug ? {} : { backgroundColor: entry.brand }),
-      }}
+      style={{ borderRadius: 14 }}
     >
-      {entry.slug ? (
-        <img
-          src={`https://cdn.simpleicons.org/${entry.slug}`}
-          alt=""
-          width={24}
-          height={24}
-          className="h-6 w-6"
-          draggable={false}
-        />
-      ) : (
-        <span className="text-[18px] font-semibold tracking-tight text-white">
-          {initials}
-        </span>
-      )}
+      <img
+        src={entry.logo}
+        alt=""
+        width={48}
+        height={48}
+        className={
+          entry.compact
+            ? "h-8 w-8 object-contain"
+            : "h-full w-full object-contain"
+        }
+        draggable={false}
+      />
     </span>
   );
 }

@@ -24,39 +24,35 @@ export function AboutPage(): ReactNode {
             <p>
               A{" "}
               <strong className="font-semibold text-foreground">
-                product designer and frontend engineer
+                researcher in human–computer interaction
               </strong>{" "}
-              passionate about building intuitive, human-centered digital
-              experiences. With a background in{" "}
+              and industrial design, working on{" "}
               <strong className="font-semibold text-foreground">
-                visual craft
-              </strong>{" "}
-              and{" "}
-              <strong className="font-semibold text-foreground">
-                interaction design
+                virtual reality for intelligent rehabilitation
               </strong>
-              , I bring a unique blend of design thinking and technical
-              execution to every project.
+              . I study how interaction technique, sensing, and interface
+              design shape motor performance, attention, and the feeling of
+              control.
             </p>
             <p>
-              My journey into design began when I realized how often good user
-              experience was missing from powerful tools. That led me to
-              embrace{" "}
+              During my PhD at the University of Liverpool I developed a{" "}
               <strong className="font-semibold text-foreground">
-                user-centered design
+                remote rehabilitation framework
               </strong>{" "}
-              as both a mindset and a craft, one that balances clarity,
-              creativity, and functionality.
+              for upper-limb training in VR. The work covers user studies of
+              the framework, and design guidelines for multimodal data
+              collection, annotation, and usability evaluation.
             </p>
             <p>
-              Currently leading design at small product teams shipping software
-              for{" "}
+              I now lead an undergraduate{" "}
               <strong className="font-semibold text-foreground">
-                creative professionals
-              </strong>
-              , I&rsquo;m always looking for opportunities to{" "}
+                AI programme
+              </strong>{" "}
+              and a youth project on multimodal agents for VR rehabilitation,
+              and I teach 2D, 3D, and VR game design and development. Before
+              research, I worked as a{" "}
               <strong className="font-semibold text-foreground">
-                shape thoughtful interfaces and build scalable design systems
+                data analyst and UX researcher
               </strong>
               .
             </p>
@@ -72,12 +68,12 @@ export function AboutPage(): ReactNode {
         <div className="flex flex-col gap-10">
           <div data-reveal="card">
             <div data-reveal-inner className="origin-bottom">
-              <Experience />
+              <Education />
             </div>
           </div>
           <div data-reveal="card">
             <div data-reveal-inner className="origin-bottom">
-              <Education />
+              <Experience />
             </div>
           </div>
         </div>

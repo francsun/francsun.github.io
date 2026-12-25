@@ -1,4 +1,3 @@
-import { ContactCard } from "@/components/contact/contact-card";
 import { ScrollRevealRoot } from "@/components/motion/ScrollRevealRoot";
 import { Projects } from "@/components/projects/projects";
 import type { ReactNode } from "react";
@@ -16,14 +15,12 @@ export function ProjectsPage(): ReactNode {
               My recent work
             </h1>
             <p className="max-w-[33ch] text-[20px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[22px]">
-              Experiments, collaborations, and projects I&rsquo;m especially
-              proud to have shipped.
+              Design & Development, and research.
             </p>
           </div>
         </div>
       </section>
       <Projects withBorderGlow />
-      <ContactCard />
       <div className="h-12 sm:h-16" />
     </ScrollRevealRoot>
   );

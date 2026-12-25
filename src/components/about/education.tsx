@@ -4,24 +4,35 @@ type Entry = {
   school: string;
   degree: string;
   period: string;
-  slug?: string;
+  logo: string;
+  full?: boolean;
 };
 
 const ENTRIES: Entry[] = [
   {
-    school: "Rhode Island School of Design",
-    degree: "BFA, Graphic Design",
-    period: "2013 – 2017",
+    school: "University of Liverpool",
+    degree: "PhD, Industrial Design",
+    period: "Dec 2019 – Dec 2024",
+    logo: "/logos/liverpool.png",
   },
   {
-    school: "Stanford University",
-    degree: "HCI Certificate, d.school",
-    period: "2018",
+    school: "The Chinese University of Hong Kong",
+    degree: "MSc, Computer Science",
+    period: "Sep 2014 – Nov 2015",
+    logo: "/logos/cuhk.png",
   },
   {
-    school: "Bruno Simon's Three.js Journey",
-    degree: "WebGL & Shaders",
-    period: "2022",
+    school: "Dalian Maritime University",
+    degree: "MEng, Computer Technology",
+    period: "Sep 2011 – Jul 2013",
+    logo: "/logos/dlmu.png",
+  },
+  {
+    school: "Chongqing University of Posts and Telecommunications",
+    degree: "BEng, Information Security",
+    period: "Sep 2007 – Jul 2011",
+    logo: "/logos/cqupt.png",
+    full: true,
   },
 ];
 
@@ -61,27 +72,22 @@ export function Education(): ReactNode {
 }
 
 function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
-  const initials = entry.school.charAt(0);
   return (
     <span
-      className="border-foreground/15 inline-flex h-12 w-12 shrink-0 items-center justify-center border"
+      className="ring-foreground/10 inline-flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden bg-white ring-1"
       aria-hidden="true"
       style={{ borderRadius: 14 }}
     >
-      {entry.slug ? (
-        <img
-          src={`https://cdn.simpleicons.org/${entry.slug}`}
-          alt=""
-          width={24}
-          height={24}
-          className="h-6 w-6"
-          draggable={false}
-        />
-      ) : (
-        <span className="text-foreground/60 text-[18px] font-semibold tracking-tight">
-          {initials}
-        </span>
-      )}
+      <img
+        src={entry.logo}
+        alt=""
+        width={48}
+        height={48}
+        className={
+          entry.full ? "h-full w-full object-contain" : "h-8 w-8 object-contain"
+        }
+        draggable={false}
+      />
     </span>
   );
 }
